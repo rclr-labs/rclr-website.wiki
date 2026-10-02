@@ -12,8 +12,10 @@ index.html
                  ├─ Nav, Hero, Manifesto, About, Agora, Speaking,
                  │  Book, Blog, Testimonials, Agenda, Newsletter,
                  │  Contact, Footer
-                 ├─ PostPage  (#/post/:slug)
-                 └─ AdminPage (#/admin)
+                 ├─ PostPage      (#/post/:slug)
+                 ├─ AuthorityPage (#/autoridade)
+                 ├─ ProductsPage  (#/produtos)
+                 └─ AdminPage     (#/admin)
 ```
 
 ## Roteamento
@@ -24,7 +26,11 @@ index.html
 |---|---|
 | `#/` | home completa |
 | `#/post/:slug` | `src/pages/PostPage.jsx` |
+| `#/autoridade` | `src/pages/AuthorityPage.jsx` — eminência técnica; os números (palestras, países, anos) são derivados de `src/data/talks.json`, não digitados |
+| `#/produtos` | `src/pages/ProductsPage.jsx` — catálogo SaaS; a lista vive numa constante no próprio arquivo |
 | `#/admin` | `src/pages/AdminPage.jsx` |
+
+Âncoras simples (`#sobre`, `#blog`) não são rotas: `App.jsx` detecta hash que não começa com `/` e faz `scrollIntoView` depois do render — é o que faz os links do Nav funcionarem a partir de `#/autoridade` e `#/produtos`.
 
 No boot há um caso especial: se `window.location.pathname === '/admin'`, a rota é forçada para `#/admin` — necessário porque o host faz fallback de SPA e o path chega sem hash.
 
