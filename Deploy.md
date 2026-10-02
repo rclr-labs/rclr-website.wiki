@@ -4,7 +4,7 @@ O site é publicado em **dois lugares diferentes**, a partir da mesma branch `ma
 
 | Alvo | URL | Como é publicado | Estado |
 |---|---|---|---|
-| Cloudflare Workers | https://www.rclr.com.br | Integração Git (Workers Builds) ou `npm run deploy` | **produção** |
+| Cloudflare Workers | https://www.rclr.com.br | **deploy manual**: `npm run deploy` deste repositório | **produção** |
 | Firebase Hosting | https://rclr-website.web.app | deploy manual (`firebase deploy`) | espelho, funcionando |
 | Apex `rclr.com.br` | — | — | **sem registro DNS**, não resolve |
 
@@ -21,7 +21,9 @@ Configuração em `wrangler.jsonc` (adicionada pelo bot de autoconfiguração em
 }
 ```
 
-O `not_found_handling: single-page-application` é o que faz qualquer path cair no `index.html` — é por isso que `#/post/:slug` e `#/admin` funcionam com hash router.
+O `not_found_handling: single-page-application` é o que faz qualquer path cair no `index.html` — é por isso que `#/post/:slug`, `#/admin`, `#/autoridade` e `#/produtos` funcionam com hash router.
+
+> **Workers Builds não está conectado ao repositório.** O merge do PR #1 (02/out/2026) não disparou deploy nenhum — o Worker só muda com `npm run deploy` na máquina de quem publica. Foi por isso que a página em branco de maio sobreviveu até outubro: ver [Postmortem](Postmortem-2026-10-02-pagina-em-branco).
 
 Scripts correspondentes em `package.json`:
 
@@ -39,7 +41,7 @@ firebase use rclr-website
 firebase deploy --only hosting
 ```
 
-Última publicação verificada: **25/mai/2026 07:44 UTC** (etag do `index.html` bate com o build local).
+Última publicação verificada: **25/mai/2026 07:44 UTC** (etag do `index.html` bate com o build local). Consequência: o espelho serve um build **anterior** às páginas `#/autoridade` e `#/produtos` até alguém rodar `firebase login --reauth` e publicar de novo.
 
 ## Variáveis de ambiente
 
