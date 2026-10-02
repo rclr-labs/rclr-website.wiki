@@ -1,0 +1,78 @@
+# Deploy
+
+O site é publicado em **dois lugares diferentes**, a partir da mesma branch `main`. Só o Cloudflare serve o domínio público.
+
+| Alvo | URL | Como é publicado | Estado |
+|---|---|---|---|
+| Cloudflare Workers | https://www.rclr.com.br | Integração Git (Workers Builds) ou `npm run deploy` | **produção** |
+| Firebase Hosting | https://rclr-website.web.app | deploy manual (`firebase deploy`) | espelho, funcionando |
+| Apex `rclr.com.br` | — | — | **sem registro DNS**, não resolve |
+
+## Cloudflare Workers (produção)
+
+Configuração em `wrangler.jsonc` (adicionada pelo bot de autoconfiguração em 25/mai/2026):
+
+```jsonc
+{
+  "name": "rclr-website",
+  "compatibility_date": "2026-05-25",
+  "assets": { "not_found_handling": "single-page-application" },
+  "compatibility_flags": ["nodejs_compat"]
+}
+```
+
+O `not_found_handling: single-page-application` é o que faz qualquer path cair no `index.html` — é por isso que `#/post/:slug` e `#/admin` funcionam com hash router.
+
+Scripts correspondentes em `package.json`:
+
+```sh
+npm run preview   # build + wrangler dev (testa o Worker local)
+npm run deploy    # build + wrangler deploy
+```
+
+## Firebase Hosting (espelho)
+
+`firebase.json` aponta `public: dist` e reescreve `**` → `/index.html`. O `.firebaserc` está **vazio** (`"projects": {}`), então o primeiro passo é vincular:
+
+```sh
+firebase use rclr-website
+firebase deploy --only hosting
+```
+
+Última publicação verificada: **25/mai/2026 07:44 UTC** (etag do `index.html` bate com o build local).
+
+## Variáveis de ambiente
+
+Seis variáveis, todas de build-time (`import.meta.env`), em `.env.local` (não versionado):
+
+```
+VITE_FIREBASE_API_KEY
+VITE_FIREBASE_AUTH_DOMAIN
+VITE_FIREBASE_PROJECT_ID
+VITE_FIREBASE_STORAGE_BUCKET
+VITE_FIREBASE_MESSAGING_SENDER_ID
+VITE_FIREBASE_APP_ID
+```
+
+> **Atenção:** o `.gitignore` (alterado pelo autoconfig do Cloudflare) ignora `.env*`. Um build que não receba essas variáveis **em nenhum outro canal** gera bundle inválido — foi exatamente a causa da página em branco de 02/out/2026. O `src/firebase.js` hoje tem fallback público embutido, então esse build funciona mesmo sem as variáveis.
+
+Recomendado ainda assim configurar no dashboard do Cloudflare: **Workers & Pages → rclr-website → Settings → Build → Variables and Secrets**.
+
+## CI
+
+`.github/workflows/ci.yml` roda `npm ci` + `npm run build` em push e PR para `main` e `develop`. **O CI não publica nada** — é só validação de build.
+
+## Checklist pós-deploy
+
+1. Abrir https://www.rclr.com.br e conferir que o hero ("Built-in quality é uma decisão cultural") aparece — página em branco significa bundle sem config.
+2. Abrir a rota `#/admin` e fazer login com uma das contas admin.
+3. Conferir no console do browser que não há `auth/invalid-api-key`.
+4. Conferir o hash do bundle servido: `curl -s https://www.rclr.com.br/ | grep -o 'index-[A-Za-z0-9_-]*\.js'`.
+
+## Domínios autorizados no Firebase Auth
+
+Testado em 02/out/2026 via `identitytoolkit.accounts:createAuthUri`: `www.rclr.com.br`, `rclr-website.web.app` e `localhost:5173` estão autorizados. Sem isso o login Google falharia com `auth/unauthorized-domain`.
+
+## Legado
+
+`oauth-worker/` é um Worker Cloudflare criado para o fluxo OAuth do Decap CMS, removido em 24/mai/2026 e substituído pelo painel em Firestore. Está no repositório mas **fora do fluxo atual**.
