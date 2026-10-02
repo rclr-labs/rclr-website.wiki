@@ -62,7 +62,9 @@ show_detail: true
 
 ### Settings — `content/settings/*.yml`
 
-`book.yml` e `oculus.yml` controlam as seções de livro e do projeto Oculus. Aceitam YAML puro ou com delimitadores `---`.
+`oculus.yml` controla a seção do projeto Oculus. Aceita YAML puro ou com delimitadores `---`.
+
+> `book.yml` (pré-venda do livro) segue sendo lido pelo `build-content.js` e gera `src/data/book.json`, mas **nenhum componente consome** desde 02/out/2026, quando a seção Book saiu do site.
 
 ## Seed do Firestore
 

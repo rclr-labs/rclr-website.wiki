@@ -10,7 +10,7 @@ index.html
        └─ src/App.jsx ............... roteamento + tema
             └─ ContentProvider ....... src/context/ContentContext.jsx (Firestore)
                  ├─ Nav, Hero, Manifesto, About, Agora, Speaking,
-                 │  Book, Blog, Testimonials, Agenda, Newsletter,
+                 │  Blog, Testimonials, Agenda, Newsletter,
                  │  Contact, Footer
                  ├─ PostPage      (#/post/:slug)
                  ├─ AuthorityPage (#/autoridade)
@@ -33,6 +33,8 @@ index.html
 Âncoras simples (`#sobre`, `#blog`) não são rotas: `App.jsx` detecta hash que não começa com `/` e faz `scrollIntoView` depois do render — é o que faz os links do Nav funcionarem a partir de `#/autoridade` e `#/produtos`.
 
 No boot há um caso especial: se `window.location.pathname === '/admin'`, a rota é forçada para `#/admin` — necessário porque o host faz fallback de SPA e o path chega sem hash.
+
+> A seção **Book** (`#livros`, pré-venda do livro) foi removida do site em 02/out/2026 — o componente e o link do Nav saíram. O `content/settings/book.yml` continua no repositório, sem consumidor.
 
 ## Tema
 

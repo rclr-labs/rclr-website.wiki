@@ -1,6 +1,6 @@
 # RCLR Website
 
-Site institucional de **Rafael Navarro Cintra** e **Larissa Rosochansky**: portfólio de palestras, artigos, livro e contato — bilíngue PT/EN.
+Site institucional de **Rafael Navarro Cintra** e **Larissa Rosochansky**: portfólio de palestras, artigos e contato — bilíngue PT/EN.
 
 | | |
 |---|---|
@@ -15,7 +15,7 @@ Site institucional de **Rafael Navarro Cintra** e **Larissa Rosochansky**: portf
 
 Uma página única em estética de terminal/CLI, com seções ancoradas:
 
-`Hero` → `Manifesto` → `About` (duas biografias) → `Agora` (now) → `Speaking` (palestras com filtros) → `Book` (pré-venda) → `Blog` → `Testimonials` → `Agenda` → `Newsletter` → `Contato` → `Footer`.
+`Hero` → `Manifesto` → `About` (duas biografias) → `Agora` (now) → `Speaking` (palestras com filtros) → `Blog` → `Testimonials` → `Agenda` → `Newsletter` → `Contato` → `Footer`.
 
 Fora da home há três rotas: artigo (`#/post/:slug`) e painel de administração (`#/admin`).
 
@@ -25,7 +25,7 @@ Fora da home há três rotas: artigo (`#/post/:slug`) e painel de administraçã
 |---|---|---|
 | Palestras cadastradas | 17 arquivos / 6 exibidas no filtro "Todas" | `content/talks/*.md` |
 | Posts no repositório | 2 (PT + EN) | `content/posts/*.md` |
-| Seções na home | 12 | `src/App.jsx` |
+| Seções na home | 11 | `src/App.jsx` |
 
 ## Por onde começar
 
