@@ -63,5 +63,5 @@ Por que é seguro: a config web do Firebase é pública por definição — ela 
 1. **Defesa em profundidade:** configurar `VITE_FIREBASE_*` em *Workers & Pages → rclr-website → Settings → Build → Variables and Secrets*.
 2. **Smoke test pós-deploy:** hero renderiza? console limpo? — automatizável com Playwright + `chrome-headless-shell`.
 3. **Guard no CI:** falhar o build se o bundle não contiver o `projectId` esperado.
-4. **DNS:** publicar o registro do apex `rclr.com.br` (hoje só `www` resolve).
+4. ~~**DNS:** publicar o registro do apex `rclr.com.br`.~~ **Feito em 02/out/2026** — o apex é custom domain do mesmo Worker (`PUT /accounts/{id}/workers/domains`; o `POST` equivalente recusa token OAuth com 405).
 5. **Espelho:** `rclr-website.web.app` continua no build antigo — precisa de `firebase login --reauth` + `firebase deploy --only hosting`.

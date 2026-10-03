@@ -4,9 +4,9 @@ O site é publicado em **dois lugares diferentes**, a partir da mesma branch `ma
 
 | Alvo | URL | Como é publicado | Estado |
 |---|---|---|---|
-| Cloudflare Workers | https://www.rclr.com.br | **deploy manual**: `npm run deploy` deste repositório | **produção** |
+| Cloudflare Workers | https://www.rclr.com.br · https://rclr.com.br | **deploy manual**: `npm run deploy` deste repositório | **produção** |
 | Firebase Hosting | https://rclr-website.web.app | deploy manual (`firebase deploy`) | espelho, funcionando |
-| Apex `rclr.com.br` | — | — | **sem registro DNS**, não resolve |
+| Apex `rclr.com.br` | https://rclr.com.br | mesmo Worker (custom domain, adicionado em 02/out/2026) | **no ar** — TLS válido, mesmo bundle do `www` |
 
 ## Cloudflare Workers (produção)
 
