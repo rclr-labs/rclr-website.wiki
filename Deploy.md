@@ -4,9 +4,9 @@ O site é publicado em **dois lugares diferentes**, a partir da mesma branch `ma
 
 | Alvo | URL | Como é publicado | Estado |
 |---|---|---|---|
-| Cloudflare Workers | https://www.rclr.com.br · https://rclr.com.br | **deploy manual**: `npm run deploy` deste repositório | **produção** |
+| Cloudflare Workers | https://www.rclr.com.br | **deploy manual**: `npm run deploy` deste repositório | **produção (canônico)** |
 | Firebase Hosting | https://rclr-website.web.app | deploy manual (`firebase deploy`) | espelho, funcionando |
-| Apex `rclr.com.br` | https://rclr.com.br | mesmo Worker (custom domain, adicionado em 02/out/2026) | **no ar** — TLS válido, mesmo bundle do `www` |
+| Apex `rclr.com.br` | https://rclr.com.br | Worker **`rclr-apex-redirect`** (só 301) | **301 → `www`** — canônico é o `www` |
 
 ## Cloudflare Workers (produção)
 
@@ -74,6 +74,18 @@ Recomendado ainda assim configurar no dashboard do Cloudflare: **Workers & Pages
 ## Domínios autorizados no Firebase Auth
 
 Testado em 02/out/2026 via `identitytoolkit.accounts:createAuthUri`: `www.rclr.com.br`, `rclr-website.web.app` e `localhost:5173` estão autorizados. Sem isso o login Google falharia com `auth/unauthorized-domain`.
+
+## Redirect do apex
+
+`rclr.com.br` não serve o site: responde **301** para `www.rclr.com.br`, preservando path e query. Quem faz isso é um Worker separado, em `apex-redirect/`:
+
+```sh
+cd apex-redirect && wrangler deploy --config wrangler.toml
+```
+
+Ele fica separado do Worker do site de propósito — o site segue sendo um deployment só de assets estáticos, sem lógica no caminho crítico. O custom domain `rclr.com.br` pertence a `rclr-apex-redirect`; `www.rclr.com.br` pertence a `rclr-website`. Como o deploy do Worker **não** gerencia o custom domain, mover o domínio é uma operação de API à parte (`PUT /accounts/{id}/workers/domains`, ou o painel).
+
+O `index.html` também declara `<link rel="canonical" href="https://www.rclr.com.br/">`.
 
 ## Legado
 
